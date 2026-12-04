@@ -57,7 +57,7 @@ APP_ENV=production
 APP_DEBUG=false
 APP_URL=https://keuangan.domainanda.com
 
-DB_CONNECTION=mysql
+DB_CONNECTION=mariadb
 DB_HOST=localhost
 DB_PORT=3306
 DB_DATABASE=uXXXX_keuangan
