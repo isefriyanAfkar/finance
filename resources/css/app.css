@@ -1,0 +1,42 @@
+@import 'tailwindcss';
+
+@source '../views';
+@source '../js';
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    --color-brand-50: #ecfdf5;
+    --color-brand-100: #d1fae5;
+    --color-brand-500: #10b981;
+    --color-brand-600: #059669;
+    --color-brand-700: #047857;
+    --color-brand-900: #064e3b;
+}
+
+@layer base {
+    html { -webkit-tap-highlight-color: transparent; }
+    body { @apply bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100; }
+    .num { font-variant-numeric: tabular-nums; }
+}
+
+@utility btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 disabled:opacity-50;
+}
+
+@layer components {
+    .card { @apply rounded-2xl border border-slate-200/80 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900; }
+    .btn-primary { @apply btn bg-brand-600 text-white hover:bg-brand-700; }
+    .btn-ghost { @apply btn text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800; }
+    .btn-danger { @apply btn text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40; }
+    .input { @apply w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm placeholder:text-slate-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 focus:outline-none dark:border-slate-700 dark:bg-slate-950; }
+    .label { @apply mb-1.5 block text-xs font-medium tracking-wide text-slate-500 uppercase dark:text-slate-400; }
+    .chip { @apply inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium; }
+    .seg { @apply flex rounded-xl bg-slate-100 p-1 text-sm font-medium dark:bg-slate-800; }
+    .seg > a, .seg > label { @apply flex-1 cursor-pointer rounded-lg px-3 py-1.5 text-center text-slate-500 transition dark:text-slate-400; }
+    .seg > a[aria-current='true'], .seg > label:has(input:checked) { @apply bg-white text-slate-900 shadow-sm dark:bg-slate-950 dark:text-white; }
+
+    dialog.sheet { @apply m-0 mt-auto w-full max-w-none rounded-t-3xl border-0 bg-white p-0 text-slate-900 shadow-2xl sm:m-auto sm:max-w-md sm:rounded-3xl dark:bg-slate-900 dark:text-slate-100; }
+    dialog.sheet::backdrop { @apply bg-slate-950/50 backdrop-blur-sm; }
+}
