@@ -1,3 +1,8 @@
+# PHP 8.4 untuk folder ini (Hostinger/LiteSpeed). Diabaikan oleh php artisan serve.
+<FilesMatch "\.(php|phtml)$">
+SetHandler application/x-lsphp84
+</FilesMatch>
+
 <IfModule mod_rewrite.c>
     <IfModule mod_negotiation.c>
         Options -MultiViews -Indexes
