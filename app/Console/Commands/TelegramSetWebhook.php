@@ -19,6 +19,12 @@ class TelegramSetWebhook extends Command
             return self::SUCCESS;
         }
 
+        if (! config('services.telegram.token')) {
+            $this->error('TELEGRAM_BOT_TOKEN kosong. Cek .env (pastikan tidak ada baris ganda yang kosong), lalu php artisan config:cache.');
+
+            return self::FAILURE;
+        }
+
         $url = rtrim((string) config('app.url'), '/');
         $secret = (string) config('services.telegram.webhook_secret');
 

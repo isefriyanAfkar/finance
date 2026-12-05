@@ -13,7 +13,7 @@ class Telegram
         if (! $token) {
             Log::warning('TELEGRAM_BOT_TOKEN belum diisi.');
 
-            return ['ok' => false];
+            return ['ok' => false, 'description' => 'TELEGRAM_BOT_TOKEN kosong'];
         }
 
         $res = Http::timeout(15)->asJson()->post("https://api.telegram.org/bot{$token}/{$method}", $payload);

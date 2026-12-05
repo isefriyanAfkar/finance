@@ -50,7 +50,7 @@ php -r "echo bin2hex(random_bytes(24)).PHP_EOL;"   # untuk TELEGRAM_WEBHOOK_SECR
 nano .env
 ```
 
-Isi minimal di `.env`:
+Ubah baris yang **sudah ada** di `.env` (jangan menambah baris baru dengan nama yang sama; kalau ganda, Laravel memakai yang paling bawah):
 
 ```dotenv
 APP_ENV=production
